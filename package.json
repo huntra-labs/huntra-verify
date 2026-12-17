@@ -1,0 +1,56 @@
+{
+  "name": "huntra-verify",
+  "version": "0.1.0",
+  "description": "Re-run a Huntra proof of backtest on Lighter data and check each hash. CLI and library.",
+  "license": "Apache-2.0",
+  "author": "Huntra",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:live": "HUNTRA_LIVE=1 node --test tests/live.test.ts",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huntra-labs/huntra-verify.git"
+  },
+  "homepage": "https://github.com/huntra-labs/huntra-verify",
+  "keywords": [
+    "huntra",
+    "verify",
+    "backtest",
+    "proof",
+    "lighter",
+    "robinhood-chain",
+    "perps"
+  ],
+  "devDependencies": {
+    "@types/node": "26.1.1",
+    "typescript": "5.9.3"
+  },
+  "bin": {
+    "huntra-verify": "dist/cli.js"
+  },
+  "dependencies": {
+    "huntra-backtest": "file:../huntra-backtest",
+    "huntra-lighter": "file:../huntra-lighter",
+    "huntra-proof": "file:../huntra-proof",
+    "viem": "2.58.6"
+  }
+}
