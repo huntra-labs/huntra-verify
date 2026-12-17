@@ -58,3 +58,22 @@ test("usage errors exit 2", async () => {
   assert.equal((await run(["log", "--limit", "0"])).code, 2);
   assert.equal((await run(["--nope"])).code, 2);
 });
+
+test("--strategy reads a strategy file", async () => {
+  const { writeFile, mkdtemp, rm } = await import("node:fs/promises");
+  const { join } = await import("node:path");
+  const dir = await mkdtemp(join(import.meta.dirname, ".tmp-")), file = join(dir, "s.json");
+  try {
+    await writeFile(file, JSON.stringify(walkProof().strategy));
+    let body: { strategy: { kind: string } } | undefined;
+    const fetch = (async (_: string, init: RequestInit) => { body = JSON.parse(String(init.body)); return new Response(JSON.stringify(walkProof(1))); }) as unknown as typeof globalThis.fetch;
+    assert.equal((await run(["--api", "--strategy", file], { fetch })).code, 0);
+    assert.equal(body!.strategy.kind, "trend");
+  } finally { await rm(dir, { recursive: true }); }
+});
+
+test("a network or Lighter error exits 3", async () => {
+  const r = await run(["-"], { stdin: async () => JSON.stringify(walkProof()), loader: async () => { throw new Error("Lighter replied 503."); } });
+  assert.equal(r.code, 3);
+  assert.match(r.err, /Lighter replied 503/);
+});
