@@ -21,7 +21,7 @@ Node.js 22 or later. It uses [huntra-lighter](https://github.com/huntra-labs/hun
 
 ## Quickstart
 
-Verify a proof file that you downloaded from the studio, or that the proof API returned:
+Verify a proof file that you downloaded from the app, or that the proof API returned:
 
 ```sh
 npx huntra-verify proof.json
