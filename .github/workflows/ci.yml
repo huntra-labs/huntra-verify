@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Get the Huntra packages that this package uses
+        run: |
+          for r in huntra-lighter huntra-backtest huntra-proof; do
+            git clone --depth 1 --branch v0.1.0 https://github.com/huntra-labs/$r.git ../$r
+            (cd ../$r && npm ci)
+          done
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: node dist/cli.js --help
+  # The parity test calls Lighter and POST /api/proof, so it runs only when started by hand.
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Get the Huntra packages that this package uses
+        run: |
+          for r in huntra-lighter huntra-backtest huntra-proof; do
+            git clone --depth 1 --branch v0.1.0 https://github.com/huntra-labs/$r.git ../$r
+            (cd ../$r && npm ci)
+          done
+      - run: npm ci
+      - run: npm run test:live
