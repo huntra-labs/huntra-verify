@@ -48,9 +48,9 @@
     "huntra-verify": "dist/cli.js"
   },
   "dependencies": {
-    "huntra-backtest": "file:../huntra-backtest",
-    "huntra-lighter": "file:../huntra-lighter",
-    "huntra-proof": "file:../huntra-proof",
+    "huntra-backtest": "github:huntra-labs/huntra-backtest#v0.1.0",
+    "huntra-lighter": "github:huntra-labs/huntra-lighter#v0.1.0",
+    "huntra-proof": "github:huntra-labs/huntra-proof#v0.1.0",
     "viem": "2.58.6"
   }
 }
